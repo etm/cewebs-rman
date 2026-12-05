@@ -1,6 +1,6 @@
 Gem::Specification.new do |s|
   s.name             = "cewebs-rman"
-  s.version          = "2.0.2"
+  s.version          = "2.0.3"
   s.platform         = Gem::Platform::RUBY
   s.license          = "GPL-3.0-or-later"
   s.summary          = "Report manager of CEWebS"
