@@ -80,7 +80,7 @@ module RMan
       action = last ? @c.final(@c.report) : @c.link('document','parameters',:report => @c.report[:id],:num => num + 1)
       given = @c.values
       form_ :method => 'post', :action => action do
-        given.each { |name,value| input_ :type => 'hidden', :name => "CEWebS_#{name}", :value => h(value) }
+        given.each { |name,value| input_ :type => 'hidden', :name => "CEWebS_#{name}", :value => h_!(value) }
         table_ do
           @c.remote.list("#{@c.report[:id]}/pages/#{num}",given.map { |n,v| [n.delete_prefix('value_'),v] }).each do |p|
             tr_ do
@@ -91,32 +91,32 @@ module RMan
           tr_ do
             td_
             td_ :class => 'margin-top-big' do
-              input_ :type => 'submit', :value => h(s('next'))
-              input_ :type => 'reset', :value => h(s('reset'))
+              input_ :type => 'submit', :value => h_!(s('next'))
+              input_ :type => 'reset', :value => h_!(s('reset'))
             end
           end
         end
       end
     end #}}}
     def field(p) #{{{
-      name = h("CEWebS_value_#{p[:name]}")
+      name = h_!("CEWebS_value_#{p[:name]}")
       if p[:type] == 'enumeration'
         select_ :name => name, :class => 'size-xxl' do
           p[:data].to_s.each_line(:chomp => true) do |d|
             value, text = d.split('=',2)
-            option_ text.to_s, :value => h(value)
+            option_ text.to_s, :value => h_!(value)
           end
           nil
         end
       else
-        input_ :class => 'size-xxl', :type => 'text', :name => name, :maxlength => p[:length], :value => h(p[:data])
+        input_ :class => 'size-xxl', :type => 'text', :name => name, :maxlength => p[:length], :value => h_!(p[:data])
       end
     end #}}}
 
     def email(addresses) #{{{
       p_ s('mail')
       div_ :class => 'border background-baseB' do
-        a_ addresses.join(', '), :href => h("mailto:?bcc=#{addresses.join(',')}")
+        a_ addresses.join(', '), :href => h_!("mailto:?bcc=#{addresses.join(',')}")
         nil
       end
     end #}}}
