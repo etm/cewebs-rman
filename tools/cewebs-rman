@@ -24,4 +24,6 @@ end
 
 CEWebS::Scaffold::data(aman,'services.xml')
 CEWebS::Scaffold::create(File.join(__dir__,'..','server'),dir)
-File.write(File.join(dir,'rman.conf'),Psych.dump({ :aman => File.expand_path(aman) }))
+fname = File.join(dir,'rman.conf')
+conf  = File.exist?(fname) ? Psych.safe_load_file(fname,:permitted_classes => [Symbol]) || {} : {}
+File.write(fname,Psych.dump(conf.merge(:aman => File.expand_path(aman))))
