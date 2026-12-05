@@ -1,0 +1,10 @@
+<declaration xmlns="http://riddl.org/ns/declaration/1.0" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <interface name="delivery">
+    <xi:include href="contracts/delivery.xml"/>
+  </interface>
+  <facade>
+    <tile>
+      <layer name="delivery"><apply-to>/delivery</apply-to></layer>
+    </tile>
+  </facade>
+</declaration>

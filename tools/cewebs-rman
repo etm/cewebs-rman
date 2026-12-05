@@ -1,0 +1,27 @@
+#!/usr/bin/ruby -W0
+# Please see the LICENSE.GPL file for copyright and distribution information
+require 'optparse'
+require 'psych'
+require 'cewebs-servicesbase/scaffold'
+
+ARGV.options { |opt|
+  opt.summary_indent = ' ' * 2
+  opt.banner = "Usage:\n#{opt.summary_indent}#{File.basename($0)} new DIR AMAN\n"
+  opt.on('Options:')
+  opt.on('--help', '-h', 'This text') { puts opt; exit }
+  opt.separator <<~END
+
+    new DIR AMAN  scaffolds a RMan, that uses the data of the AMan in the directory AMAN. If DIR exists
+                  everything except its data is updated.
+  END
+  opt.parse!
+}
+command, dir, aman = ARGV
+unless command == 'new' && ARGV.length == 3
+  puts ARGV.options
+  exit 1
+end
+
+CEWebS::Scaffold::data(aman,'services.xml')
+CEWebS::Scaffold::create(File.join(__dir__,'..','server'),dir)
+File.write(File.join(dir,'rman.conf'),Psych.dump({ :aman => File.expand_path(aman) }))

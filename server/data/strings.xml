@@ -1,0 +1,24 @@
+<strings>
+  <strings xml:lang="en">
+    <reportnotavailable>There are no reports for this service.</reportnotavailable>
+    <description>Description</description>
+    <actions>Actions</actions>
+    <details>Details</details>
+    <email>Email</email>
+    <view>View</view>
+    <next>Next</next>
+    <reset>Reset</reset>
+    <mail>Send an email to everybody:</mail>
+  </strings>
+  <strings xml:lang="de">
+    <reportnotavailable>Für dieses Service gibt es keine Reports.</reportnotavailable>
+    <description>Beschreibung</description>
+    <actions>Aktionen</actions>
+    <details>Details</details>
+    <email>Email</email>
+    <view>Ansehen</view>
+    <next>Weiter</next>
+    <reset>Zurücksetzen</reset>
+    <mail>Email an alle senden:</mail>
+  </strings>
+</strings>
